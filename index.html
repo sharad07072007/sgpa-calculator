@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IET DAVV SGPA Calculator</title>
+<meta name="description" content="SGPA calculator for IET DAVV students.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27><circle cx=%2716%27 cy=%2716%27 r=%2715%27 fill=%27%232e9e68%27/></svg>">
+<meta name="claude:search" content="SGPA calculator for IET DAVV students. Pick a year, semester and branch, enter theory and practical grades, and see the semester grade point average. Black GradeHub style.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap">
+<style>
+.globe{perspective:900px;touch-action:none;cursor:grab;user-select:none}#txt{position:relative;display:grid;transform-style:preserve-3d;white-space:nowrap}#txt b{grid-area:1/1;text-shadow:none!important}#txt small{color:inherit!important}
+#visits{position:fixed;right:16px;bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;padding:3px 9px;border:1px solid #ffffff33;border-radius:99px;background:#ffffff14;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:11px}#visits b{color:#2e9e68;font-size:12px;margin-right:4px}@media print{#visits{display:none}}
+main{padding-bottom:70px}
+.card{position:relative;transition:transform .7s ease,background .7s,border-color .7s,box-shadow .7s}
+.card:hover,.card:focus-within{transform:scale(1.07);z-index:2;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04) 45%,rgba(46,158,104,.14));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:#777!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 50px -12px rgba(46,255,158,.3)}
+.card:hover .art,.card:focus-within .art{background:rgba(8,8,12,.55)}
+.art{position:relative;overflow:hidden;aspect-ratio:3/2;transition:background .7s}
+.art::before,.art::after{content:"";position:absolute;width:48%;height:1px;background:#ddd;transform:rotate(-12deg)}
+.art::before{top:20%;left:-2%}.art::after{bottom:17%;right:-2%}
+.card .info{text-align:center;margin:12px 8px 0}.info small{display:block}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+h2{background:linear-gradient(#fff,#999);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}body{margin:0;background:#000;color:#eee;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main,nav{max-width:1150px;margin:auto;padding:16px 20px}
+nav{display:flex;justify-content:space-between;align-items:center}nav b{font-size:20px}
+a,button{font:600 16px "Segoe UI",system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.pill{background:#fff;color:#000;border:0;border-radius:99px;padding:13px 22px}
+.hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:30px;min-height:70vh}
+.hero>div{flex:1 1 340px}
+.tag{display:inline-block;padding:6px 20px;border:2px solid transparent;border-radius:99px;background:linear-gradient(#000,#000) padding-box,linear-gradient(90deg,green,orange,purple) border-box}
+h1{font-weight:800;font-size:clamp(40px,7vw,84px);line-height:1.12;margin:30px 0;background:linear-gradient(#fff,#999);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub,small{color:#a1a7b3}
+.globe{container-type:inline-size;width:100%;position:relative;aspect-ratio:1;max-width:500px;margin:auto;display:grid;place-items:center}.globe canvas{position:absolute;inset:0;width:100%;height:100%}.globe b{position:relative;text-align:center;font-size:9cqw;line-height:1.25;letter-spacing:.12em;color:#fff;text-shadow:0 0 12px #000,0 0 24px #000}.globe small{display:block;font-size:.5em;color:#fff;letter-spacing:.3em}
+section{border-top:1px solid #555b66;padding:60px 0;text-align:center}
+h2{font-weight:400;font-size:clamp(32px,5vw,60px);margin:0}h2 span{color:#2e9e68}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin:36px 0}
+.opt{background:#000;color:#eee;border:1px solid #2a2a2a;border-radius:12px;padding:26px;text-align:left}
+.opt b{margin-right:14px}
+.tab{background:#111214;color:#a1a7b3;border:1px solid #333;border-radius:6px;padding:11px 20px;margin:8px}
+[aria-pressed=true]{border-color:#2e9e68}.tab[aria-pressed=true]{background:#eceef0;color:#000}
+select{background:#000;color:#eee;border:1px solid #444;border-radius:8px;padding:9px;font:inherit;max-width:100%}
+.card{border:1px solid #2a2a2a;border-radius:18px;padding:6px 6px 18px;display:flex;flex-direction:column}
+.art{background:#08080c;border-radius:14px;min-height:150px;display:grid;place-content:center;padding:14px;font:700 30px/1.15 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.08em;text-align:center}
+.art span{transform:rotate(-10deg);display:block}.art em{display:block;letter-spacing:.12em;color:#19a463;font:700 14px "Segoe UI",sans-serif}
+.card label{display:flex;justify-content:space-between;align-items:center;margin:10px 12px 0;gap:8px}
+.miss{border-color:#e5484d}
+#msg{color:#ff7b7f;min-height:24px}
+#result{border:1px solid #2e9e68;border-radius:18px;padding:30px;max-width:520px;margin:20px auto;box-shadow:0 8px 40px -20px #2eff9e}
+#result strong{display:block;font-size:92px;font-weight:400;color:#2e9e68}
+[hidden]{display:none!important}
+@media print{nav,.hero,.pick,.grid,#actions{display:none!important}body,:root{color-scheme:light;background:#fff;color:#000}.sub,small{color:#333}section{border:0}}
+</style></head><body>
+<nav><b>IET GradeHub</b><a class="pill" href="#years">Calculate &gt;</a></nav>
+<div id="visits" hidden><b></b>visitors</div>
+<main>
+<div class="hero"><div><span class="tag">Introducing IET DAVV SGPA Calculator</span>
+<h1>Calculate your<br>semester score</h1>
+<p class="sub">Calculate your semester performance quickly and accurately.</p>
+<a class="pill" href="#years">Explore &gt;</a></div><div><div class="globe"><canvas id="gl" width="1000" height="1000" aria-hidden="true"></canvas><div id="txt"></div></div></div></div>
+<section id="years" class="pick"><h2>Choose your <span>Arena</span></h2><p class="sub">Pick your year, then your semester and branch.</p>
+<div class="grid" id="yr"></div><div id="sem"></div><label>Branch <select id="br"></select></label></section>
+<section id="calc"><p class="sub" id="info"></p><div class="grid" id="subs"></div>
+<div id="actions"><p id="msg" role="alert"></p><button class="pill" id="go">Calculate SGPA</button> <button class="tab" id="reset">Reset grades</button></div>
+<div id="result" hidden aria-live="polite"></div></section>
+</main>
+<script>
+const GRADES={O:10,"A+":9,A:8,"B+":7,B:6,C:5,D:4,F:0};
+/* "code|name|theory credits|practical credits", one subject per ; */
+const A="1RABS1|Applied Mathematics-I|4|0;1RABS2|Applied Chemistry and Environmental Science|3|1;1RAHS6|Technical English|3|0;1RAHS7|Design Thinking|1|0;1RMES3|General Mechanical Engineering|3|1;1RMES5|Workshop Practice|0|2;1RTES4|Basic Electronics|3|1";
+const B="2RABS1|Applied Mathematics-II|4|0;2RABS2|Applied Physics|3|1;2RAHS6|Humanities|2|0;2RCES3|Computer Programming|3|1;2REES4|Basic Electrical Engineering|3|1;2RMES5|Engineering Graphics and Design|2|2";
+const DATA={
+"Computer Engineering":[A,B,
+"3RCBS1|Discrete Mathematics|3|0;3RCIK1|Introduction to Indian Knowledge System|2|0;3RCPC1|Data Structures|3|1;3RCPC2|Object Oriented Programming|3|1;3RCPC3|Software Engineering & Agile Development|3|1;3RCPC4|Digital Logic & Computer Organization|3|0;3RCPC5|Python Programming|0|2",
+"4RCHS1|Introduction to Financial Literacy|2|0;4RCPC1|Applied Statistics|3|0;4RCPC2|AI & Machine Learning Fundamentals|3|1;4RCPC3|Database Management Systems|3|1;4RCPC4|Operating Systems|3|1;4RCPC5|Theory of Computation|3|0;4RCPC6|IoT Laboratory|0|2",
+"5RCHS1|Entrepreneurship Development & IPR|2|0;5RCOE1|Web Technologies & Full Stack Development|3|0;5RCPC1|Compiler Design|3|0;5RCPC2|Computer Networks|3|1;5RCPC3|Design & Analysis of Algorithms|3|1;5RCPC4|Web Application Lab (Minor Project)|0|2;5RCPE1|Advanced Machine Learning|3|1",
+"6RCPC1|Software Architecture and Design|3|0;6RCPC2|Cloud Computing|3|1;6RCPC3|Mobile Application Development|3|1;6RCHS1|Digital Marketing|0|2;6RCPC4|Cyber Security Lab (Minor Project)|0|2;6RCPE1|Deep Learning|3|1;6RCPE2|Natural Language Processing|3|1;6RCPE3|Computer Vision|3|1;6RCOE1|Cyber Security & Ethical Hacking|3|0;6RCOE2|Data Mining & Warehousing|3|0",
+"7CERC1|Distributed Computing|4|0;7CERC2|Cloud Computing|4|1;7CERC3|Artificial Intelligence|4|1;7CERE2|Deep Learning|4|1;7CERP1|Project Phase-I|0|7;7CERV7|Comprehensive Viva-VII|0|4",
+"8C26I1|Introduction to Large Language Models|3|0;8C26I2|Introduction to Soft Computing|3|0;8C26IP|Internship Project Presentation|0|20;8C26VI|Comprehensive Viva Voce|0|4;8CERC1|Information Retrieval & Extraction|4|0;8CERC2|Network & Information Security|4|1;8CERC3|Data Sciences|4|1;8CERE1|Soft Computing|4|1;8CERP2|Project Phase-II|0|7;8CERV8|Comprehensive Viva-VIII|0|4"],
+"Information Technology":[A,B,
+"3ITRV3|Comprehensive Viva-III|0|4;3RIBS1|Discrete Mathematics|3|0;3RIIK1|Introduction to Indian Knowledge System|2|0;3RIPC1|Object Oriented Programming|3|1;3RIPC2|Data Structures|3|1;3RIPC3|Digital Electronics|3|1;3RIPC4|Computer Organization & Architecture|3|0;3RIPC5|IoT Lab|0|2",
+"4RIHS1|Introduction to Financial Literacy|2|0;4RIPC1|Applied Statistics|3|0;4RIPC2|Analysis and Design of Algorithms|3|1;4RIPC3|Web Technologies|3|1;4RIPC4|Database Management System|3|1;4RIPC5|Information Retrieval|3|0;4RIPC6|Scripting Language Laboratory|0|2",
+"5ITRE1|Web Technologies|4|1;5ITRL3|Scripting Language Laboratory|0|1;5RIHS1|Communication Skills|2|0;5RIOE1|Wireless Protocols and Mobile Networks|3|0;5RIPC1|Theory of Computation|3|0;5RIPC2|Software Engineering|3|2;5RIPC3|Computer Networks|3|2;5RIPC4|Mobile Technology Lab|0|4;5RIPE1|Machine Learning|3|2",
+"6RIPC1|Artificial Intelligence|3|0;6RIPC2|Operating Systems|3|1;6RIPC3|Network and Information Security|3|1;6RIPE1|Data Analytics|3|1;6RIOE1|Compiler Design|3|0;6RIHS1|Entrepreneurship and IPR|2|0;6RIPC4|Generative AI for Software Development Lab|0|2",
+"7ITRC1|Cloud Computing|4|1;7ITRC2|Computer Graphics|4|1;7ITRC3|Artificial Intelligence|4|0;7ITRE2|Machine Learning|4|1;7ITRP1|Project Phase-I|0|7;7ITRV7|Comprehensive Viva-VII|0|4",
+"8I26I1|Blockchain Technology and its Applications|3|0;8I26I2|Deep Learning|3|0;8I26IP|Internship Project Presentation|0|20;8I26VI|Comprehensive Viva Voce|0|4;8ITRC1|Data Warehousing & Mining|4|1;8ITRC2|Human-Computer Interaction|4|1;8ITRC3|Principles of Mobile Computing|4|0;8ITRE1|Blockchain Architecture Design and Use Cases|4|1;8ITRP2|Project Phase-II|0|7;8ITRV8|Comprehensive Viva-VIII|0|4"],
+"Electronics & Telecommunication":[B,A,
+"3RTBS1|Applied Mathematics-III|3|0;3RTIK1|Introduction to Indian Knowledge System|2|0;3RTPC1|Digital Electronics|3|1;3RTPC2|Analog Electronics|3|1;3RTPC3|Data Structure|3|1;3RTPC4|Signal and System Analysis|3|0;3RTPC5|Software Workshop 1|0|2",
+"4RTHS1|Engineering Economics and Financial Management|2|0;4RTPC1|Computer Architecture and Digital Design|3|0;4RTPC2|EMF and Transmission Line|3|1;4RTPC3|Linear Devices and Applications|3|1;4RTPC4|Analog Communication|3|1;4RTPC5|Digital Signal Processing|3|0;4RTPC6|Electronic Workshop|0|2",
+"5RTHS1|Principles of Management|2|0;5RTOE1|Computer Networks|3|0;5RTPC1|Object Oriented Programming|3|0;5RTPC2|Digital Communication|3|1;5RTPC3|Microcontrollers|3|1;5RTPC4|Software Workshop-II|0|2;5RTPE1|VLSI Design|3|1",
+"",
+"7ETRC2|Operating System|4|0;7ETRC3|Antenna and Wave Propagation|4|1;7ETRC4|RF and Microwave Engineering|4|1;7ETRE2|SoC Design and Verification|4|1;7ETRP1|Project Phase-I|0|7;7ETRV7|Comprehensive Viva-VII|0|4",
+"8ETRC2|Telecom Networks|4|0;8ETRC3|Optical Communication|4|1;8ETRC4|Satellite & Navigation System|4|1;8ETRE1|Network Security|4|1;8ETRP2|Project Phase-II|0|7;8ETRV8|Comprehensive Viva-VIII|0|4;8T26I1|Network Security|3|0;8T26I2|Introduction to Database Systems|3|0;8T26IP|Internship Project Presentation|0|20;8T26VI|Comprehensive Viva Voce|0|4"],
+"Electronics & Instrumentation":[B,A,
+"3REBS1|Applied Mathematics-III|3|0;3REIK1|Introduction to Indian Knowledge System|2|0;3REPC1|Digital Electronics|3|1;3REPC2|Analog Electronics|3|1;3REPC3|Data Structures|3|1;3REPC4|Signal and System Analysis|3|0;3REPC5|Software Workshop 1|0|2",
+"4REHS1|Engineering Economics and Financial Management|2|0;4REPC1|Computer Architecture and Digital Design|3|0;4REPC2|Sensors and Transducers|3|1;4REPC3|Linear Devices and Application|3|1;4REPC4|Analog and Digital Communication|3|1;4REPC5|Digital Signal Processing|3|0;4REPC6|Electronic Workshop|0|2",
+"5REOE1|Computer Networks|3|0;5REPC1|AI and Machine Learning|3|0;5REPC2|Control System|3|1;5REPC3|Microcontrollers|3|1;5REPC4|Software Workshop-II|0|2;5REPE1|SoC Design Using HDL|3|1;5REPE2|IoT Architecture, Protocols and Applications|3|1;5REPS1|Principles of Management|2|0",
+"6REPC1|Industrial and Power Electronics|3|0;6REPC2|Object Oriented Programming|3|1;6REPC3|Process Instrumentation and Control|3|1;6REPE1|Professional Elective-2|3|1;6REOE1|Multidisciplinary Open Elective-2|3|0;6REHS1|Entrepreneurship and IPR|2|0;6REPC4|Robotics and System Design Lab|0|2",
+"7EIRC2|Operating System|4|0;7EIRC4|Process Instrumentation & Control|4|1;7EIRC5|Internet of Things|4|1;7EIRE2|Software Engineering|4|1;7EIRP1|Project Phase-I|0|7;7EIRV7|Comprehensive Viva-VII|0|4",
+"8EIRC2|Optical Instrumentation|4|0;8EIRC5|Intelligent Instrumentation System|4|1;8EIRC6|Medical & Analytical Instrumentation|4|1;8EIRE1|Network Security|4|1;8EIRP2|Project Phase-II|0|7;8EIRV8|Comprehensive Viva|0|4;EIR7P1|Project Phase-I|0|7"],
+"Mechanical Engineering":[B,A,
+"3RMBS1|Applied Mathematics-III|3|0;3RMIK1|Introduction to Indian Knowledge|2|0;3RMPC1|Strength of Material|3|1;3RMPC2|Material Science|3|1;3RMPC3|Manufacturing Process|3|1;3RMPC4|Applied Thermodynamics|2|0;3RMPC5|Workshop (Applied Thermodynamics)|0|2",
+"4RMHS1|Engineering Economics|2|0;4RMPC1|Industrial Engg. & Management|3|0;4RMPC2|Theory of Machines|3|1;4RMPC3|Machine Design & Drawing|3|1;4RMPC4|Fluid Mechanics|3|1;4RMPC5|Mechatronics|3|0;4RMPC6|Workshop (Mechatronics)|0|2",
+"5MERC1|Production Engineering-I|4|0;5RMHS1|Principles & Practices of Management|2|0;5RMOE1|I.C. Engines and Jet Propulsion|3|0;5RMPC1|Machine Design-I|3|0;5RMPC2|Dynamics of Machines|3|1;5RMPC3|Heat Transfer|3|1;5RMPC4|Workshop (I.C. Engines & Jet Propulsion)|0|2;5RMPE1|Production Engineering-I|3|1;5RMPE2|Fundamentals of AI and Machine Learning|3|1;5RMPE4|Management Information System|3|1;5RMPE5|Hybrid Electric Vehicle|3|1",
+"6RMPC1|Machine Design-II|3|0;6RMPC2|Energy Conversion System|3|0;6RMPC3|Fluid Machines|3|1;6RMPE1|Production Engineering-II|3|1;6RMPE2|Introduction to Robotics|3|1;6RMPE3|Industry 4.0: Industrial IoT|3|1;6RMPE5|Object Oriented Programming|3|1;6RMOE1|Materials Management|3|0;6RTHS1|Entrepreneurship Development & IPR|2|0;6RMPC4|Workshop (Machine Design-II)|0|1",
+"7MERC1|Operations Research|4|0;7MERC2|Machine Design-III|4|1;7MERC3|Refrigeration & Air Conditioning|4|1;7MERE1|SQC & TQM|4|1;7MERE2|Artificial Intelligence|4|1;7MERE3|Electric Vehicle Technology|4|1;7MERE4|Tribology|4|1;7MERE7|Computational Fluid Dynamics|4|1;7MERP1|Project Phase-I|0|7;7MERV7|Comprehensive Viva-VII|0|4",
+"8MERC1|Production & Operations Management|4|0;8MERC2|Vibration & Noise Control|4|1;8MERC3|Automobile Engineering|4|1;8MERE2|Reliability Engineering|4|1;8MERE3|Product Development|4|1;8MERE4|Power Plant Engineering|4|1;8MERP2|Project Phase-II|0|7;8MERV8|Comprehensive Viva-VIII|0|4"],
+"Civil Engineering":[A,B,
+"3RVBS1|Applied Mathematics-III|3|0;3RVIK1|Introduction to Indian Knowledge System|2|0;3RVPC1|Applied Mechanics & Strength of Materials|3|1;3RVPC2|Surveying|3|1;3RVPC3|Construction Material & Technology|3|1;3RVPC4|Structural Mechanics|3|0;3RVPC5|Drafting & Computational Skills|0|2",
+"4RVHS1|Communication Skills|2|0;4RVPC1|Engineering Geology|3|0;4RVPC2|Fluid Mechanics-I|3|1;4RVPC3|Advanced Surveying|3|1;4RVPC4|Design of RCC Structures-I|3|1;4RVPC5|Environmental Engineering-I|3|0;4RVPC6|Lab of Engineering Geology|0|2",
+"5RVHS1|Management for Engineers|2|0;5RVOE1|Water Resources Engineering|3|0;5RVPC1|Design of RCC Structures II|3|0;5RVPC2|Fluid Mechanics II|3|1;5RVPC3|Quantity Surveying & Costing|3|1;5RVPC4|Lab/Workshop 3: Design Skills|0|2;5RVPE1|Geotechnical Engineering-I|3|1;5RVPE4|Physical Infrastructure and Planning|3|1",
+"6RVPC1|Structural Analysis-I|3|0;6RVPC2|Transportation Engineering-I|3|1;6RVPC3|Design of Steel Structures-I|3|1;6RVPE1|Professional Elective 2|3|1;6RVOE1|Multidisciplinary Open Elective 2|3|0;6RVHS1|Entrepreneurship Development and IPR|2|0;6RVPC4|Technical Skills|2|0",
+"7VLRC1|Transportation Engineering-II|4|1;7VLRC2|Design of Steel Structures-II|4|1;7VLRE1|Environmental Engineering-II|4|1;7VLRG5|Structural Analysis-II|4|0;7VLRP1|Project Phase-I|0|7;7VLRV7|Comprehensive Viva-VII|0|4",
+"8VLRC1|Design of Hydraulic & Irrigation Structure|4|1;8VLRC2|Building Planning & Architecture|4|1;8VLRE1|Disaster Modelling & Management|4|1;8VLRG6|Construction Techniques|4|0;8VLRP2|Project Phase-II|0|7;8VLRV8|Comprehensive Viva-VIII|0|4"],
+"Computer Science & Business Systems":[A,B,
+"3RBHS1|Indian Constitution and IT Act|3|0;3RBPC1|Formal Language and Automata Theory|3|0;3RBPC2|Computer Organization and Architecture|3|1;3RBPC3|Object Oriented Programming|3|1;3RBPC4|Database Management Systems|3|1;3RBPC5|Artificial Intelligence|3|1",
+"4RBES1|Operations Research|3|1;4RBHS1|Innovation, IP Management and Entrepreneurship|3|0;4RBHS2|Design Thinking|2|0;4RBIK1|Indian Knowledge Systems|3|0;4RBPC1|Operating Systems|3|1;4RBPC2|Design and Analysis of Algorithms|3|1;4RBPC3|Software Engineering|3|1",
+"5RBHS1|Fundamentals of Management|3|0;5RBHS2|Business Strategy|3|0;5RBOE1|Business Communication and Value Science-III|3|0;5RBPC1|Software Design|3|1;5RBPC2|Computer Networks|3|1;5RBPC3|Minor Project|0|1;5RBPE1|Machine Learning|3|1",
+"6RBPC1|Compiler Design|3|1;6RBPC2|Big Data Computing|3|1;6RBPC3|Marketing Research & Marketing Management|3|0;6RBPC4|Blockchain Technologies|3|0;6RBPE1|Cloud Computing (Program Elective-II)|3|1;6RBOE1|Digital Marketing (Open Elective-II)|3|0;6RBPC5|Internet of Things|0|1"],
+"Electrical & Electronics":[B,A],
+"Industrial & Production":[B,A]};
+const $=id=>document.getElementById(id),Y=["First","Second","Third","Fourth"];
+let year=0,sem=0;
+function pickers(){
+$("yr").innerHTML=Y.map((y,i)=>`<button class="opt" aria-pressed="${i==year}" data-y="${i}"><b>${i+1}</b>${y} Year</button>`).join("");
+$("sem").innerHTML=[0,1].map(i=>`<button class="tab" aria-pressed="${year*2+i==sem}" data-s="${year*2+i}">Semester ${year*2+i+1}</button>`).join("")+"<br><br>";}
+function show(){
+const list=(DATA[$("br").value][sem]||"").split(";").filter(Boolean);
+$("result").hidden=true;$("msg").textContent="";$("go").hidden=!list.length;
+$("info").textContent=list.length?"Grade theory and practical separately. Choose “Not taken” for electives you didn’t study.":"No subjects were provided for this semester and branch yet.";
+const opts='<option value="">Select grade</option>'+Object.keys(GRADES).map(g=>`<option>${g}</option>`).join("")+'<option value="x">Not taken</option>';
+$("subs").innerHTML=list.map(s=>{const[c,n,t,p]=s.split("|");return `<div class="card"><div class="art"><span><em>${c}</em>${n}</span></div><p class="info">${c}<small>${n}</small></p>`+[["Theory",t],["Practical",p]].filter(a=>+a[1]).map(a=>`<label><small>${a[0]}, ${a[1]} cr</small><select data-c="${a[1]}" aria-label="${n} ${a[0]} grade">${opts}</select></label>`).join("")+"</div>"}).join("");}
+function calc(){
+let cr=0,pts=0,miss=0,fail=0;const done=new Set;
+for(const s of $("subs").querySelectorAll("select")){const v=s.value;s.classList.toggle("miss",!v);
+if(!v){miss++;continue}if(v=="x")continue;const c=+s.dataset.c;cr+=c;pts+=c*GRADES[v];if(v=="F")fail++;done.add(s.closest(".card"));}
+$("result").hidden=!!miss||!cr;
+$("msg").textContent=miss?`Select the ${miss} highlighted grade(s), or mark them “Not taken”.`:cr?"":"Mark at least one subject as taken.";
+if(miss||!cr)return;
+$("result").innerHTML=`<p>${Y[year]} Year, Semester ${sem+1}<br>${$("br").value}</p><strong>${(pts/cr).toFixed(2)}</strong><p>${done.size} subjects, ${cr} credits, ${pts} grade points</p>${fail?`<p>${fail} component(s) marked F count as 0 points.</p>`:""}`;}
+$("br").innerHTML=Object.keys(DATA).map(b=>`<option>${b}</option>`).join("");
+$("years").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.y){year=+b.dataset.y;sem=year*2}else sem=+b.dataset.s;pickers();show()};
+$("br").onchange=show;$("go").onclick=calc;$("reset").onclick=show;
+$("subs").onchange=()=>{if(!$("result").hidden||$("msg").textContent)calc()};
+pickers();show();
+const g=$("gl").getContext("2d"),ball=$("gl").parentNode,txt=$("txt"),R=[[1,0,0],[0,1,0],[0,0,1]];
+txt.innerHTML=Array.from({length:12},(_,i)=>`<b style="transform:translateZ(${6-i}px);color:${i?`hsl(0 0% ${62-i*3}%)`:"#fff"}">IET SGPA<small>CALCULATOR</small></b>`).join("");
+function rot(i,j,a){const c=Math.cos(a),s=Math.sin(a);for(let k=0;k<3;k++){const u=R[i][k],v=R[j][k];R[i][k]=u*c-v*s;R[j][k]=u*s+v*c}}
+function draw(){g.clearRect(0,0,1000,1000);g.fillStyle="#fff";
+for(let i=1;i<40;i++){const lat=i*Math.PI/40-Math.PI/2;for(let j=0;j<36;j++){const lon=j*Math.PI/18,
+v=[Math.cos(lat)*Math.sin(lon),Math.sin(lat),Math.cos(lat)*Math.cos(lon)],
+[x,y,z]=R.map(r=>r[0]*v[0]+r[1]*v[1]+r[2]*v[2]),k=3/(3-z);
+g.globalAlpha=.3+.3*(z+1);g.beginPath();g.arc(500+x*k*440,500-y*k*440,.7+.5*(z+1),0,7);g.fill();}}
+const s=[1,-1,1];txt.style.transform=`matrix3d(${[0,1,2].map(j=>[0,1,2].map(i=>R[i][j]*s[i]*s[j])+",0")},0,0,0,1)`;}
+let held=null,anim=0;
+function home(){let far=0;
+R.forEach((r,i)=>r.forEach((v,j)=>{const d=+(i==j)-v;far=Math.max(far,Math.abs(d));r[j]=v+d*.1}));
+R.forEach((r,i)=>{for(let k=0;k<i;k++){const p=r.reduce((n,v,j)=>n+v*R[k][j],0);r.forEach((v,j)=>r[j]=v-p*R[k][j])}const len=Math.hypot(...r);r.forEach((v,j)=>r[j]=v/len)});
+if(far>.002)anim=requestAnimationFrame(home);else R.forEach((r,i)=>r.forEach((v,j)=>r[j]=+(i==j)));
+draw()}
+ball.onpointerenter=ball.onpointerdown=e=>{cancelAnimationFrame(anim);held=[e.clientX,e.clientY]};
+ball.onpointermove=e=>{if(held){rot(2,0,(e.clientX-held[0])*.012);rot(1,2,(e.clientY-held[1])*.012);draw()}held=[e.clientX,e.clientY]};
+ball.onpointerleave=ball.onpointercancel=()=>{held=null;cancelAnimationFrame(anim);home()};
+draw();
+(async()=>{try{
+const[db,user]=await Promise.all([window.claude?.use("db"),window.claude?.use("user")]);
+if(!db||!user)return;
+const col=db.collection("visitors");
+col.onSnapshot(s=>{const n=s.docs.length;if(!n)return;$("visits").hidden=false;
+$("visits").firstChild.textContent=n.toLocaleString("en-IN");$("visits").lastChild.textContent=n==1?"visitor":"visitors"});
+const me=db.doc("visitors/"+await user.id());
+if(!(await me.get()).exists)await me.set({seen:true});
+}catch(e){console.warn("Visitor count unavailable",e)}})();
+</script></body></html>
